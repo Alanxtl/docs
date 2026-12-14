@@ -11,7 +11,7 @@ nav_order: 20
 | --- | --- | --- |
 | `mihomo.service` | 代理核心 | `/etc/mihomo/config.yaml` |
 | `frpc.service` | 公网端口映射客户端 | `/etc/frp/frpc.toml` |
-| `campus-login.timer` | 定时校园网登录 | `/etc/campus-login/` |
+| `campus-login.timer` | 定时校园网登录 | `/etc/campus-login/config.toml` |
 | `nginx.service` | 本机 Web 服务/反向代理 | `/etc/nginx/` |
 | `docker.service` | 容器运行时 | Docker 配置 |
 
@@ -78,14 +78,7 @@ sudo journalctl -u mihomo -n 100 --no-pager
 
 ## 校园网掉线
 
-```bash
-systemctl status campus-login.timer --no-pager
-sudo systemctl start campus-login.service
-sudo journalctl -u campus-login.service -n 100 --no-pager
-python3 /etc/campus-login/srun.py check
-```
-
-若账号密码、校园网参数发生变化，修改 `/etc/campus-login/campus_login_xuetao.env`，并确认权限为 `600`。
+服务器每 5 分钟自动检查一次校园网连接。若账号或密码有变动，按[校园网自动登录](../network/campus-login.md)的说明修改 `/etc/campus-login/config.toml`，保存后等待下次检查即可。
 
 ## 重启后的检查清单
 
